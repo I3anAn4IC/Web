@@ -1,10 +1,27 @@
 {
-  "name": "Web",
+  "name": "web",
   "version": "1.0.0",
-  "description": "",
+  "description": "Видеокарты сайт",
   "main": "index.js",
   "scripts": {
+    "pug": "pug src/pug -o dist",
+    "sass": "sass src/sass:dist/css --style=expanded",
+    "watch:pug": "pug src/pug -o dist -w",
+    "watch:sass": "sass src/sass:dist/css --watch --style=expanded",
+    "start": "node server.js",
+    "dev": "concurrently \"npm run watch:pug\" \"npm run watch:sass\" \"npm start\"",
+    "build": "npm run pug && npm run sass",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "private": true
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "pug": "^3.0.3",
+    "sass": "^1.97.3"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
 }

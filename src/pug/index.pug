@@ -1,0 +1,95 @@
+extends base.pug
+
+block menu
+    li.header__nav-item
+        a.header__nav-link.header__nav-link--active(href="index.html") Видеокарты
+    li.header__nav-item
+        a.header__nav-link(href="RTX5090D.html") RTX5090D
+    li.header__nav-item
+        a.header__nav-link(href="RX7900.html") RX7900
+    li.header__nav-item
+        a.header__nav-link(href="RTX4090.html") RTX4090
+    li.header__nav-item
+        a.header__nav-link(href="RTX4500.html") RTX4500
+    li.header__nav-item
+        a.header__nav-link(href="RTX6000.html") RTX6000
+    li.header__nav-item
+        a.header__nav-link(href="table.html") Таблица
+
+block main
+    main.main
+        .gallery
+            .gallery__item.gallery__el1
+                a.gallery__link(href="RTX5090D.html")
+                    img.gallery__img(src="images/RTX5090D.png", alt="RTX 5090 D")
+            .gallery__item.gallery__el2
+                a.gallery__link(href="RTX6000.html")
+                    img.gallery__img(src="images/RTX6000.png", alt="RTX 6000")
+            .gallery__item.gallery__el3
+                a.gallery__link(href="RTX4090.html")
+                    img.gallery__img(src="images/RTX4090.png", alt="RTX 4090")
+            .gallery__item.gallery__el4
+                a.gallery__link(href="RX7900.html")
+                    img.gallery__img(src="images/RX7900.png", alt="RX 7900")
+            .gallery__item.gallery__el5
+                a.gallery__link(href="#")
+                    img.gallery__img(src="images/RTX8000.png", alt="RTX 8000")
+            .gallery__item.gallery__el6
+                a.gallery__link(href="RTX4500.html")
+                    img.gallery__img(src="images/RTX4500.png", alt="RTX 4500")
+
+        .main__content
+            .main__content__featured
+                h3.product-card__title RTX 5090 D
+                .product-card__container
+                    .product-card__content
+                        .product-card__text NVIDIA начала продажи GeForce RTX 5090 D 30 января 2025 по рекомендованной цене 2,299$. Это топовая десктопная видеокарта на архитектуре Blackwell 2.0 и техпроцессе 5 нм, в первую очередь рассчитанная на геймеров. На ней установлено 32 Гб памяти GDDR7 на частоте 1.75 ГГц, и вкупе с 512-битным интерфейсом это создает пропускную способность 1.79 Тб/s.
+                    .product-card__content
+                        .product-card__text С точки зрения совместимости это двухслотовая карта, подключаемая по интерфейсу PCIe 5.0 x16. Длина референсной версии – 304 мм. Для подключения требуется дополнительный 1x 16-pin кабель питания, а потребляемая мощность – 575 Вт.
+                        a.product-card__button(href="RTX5090D.html") Подробнее
+                    .product-card__content
+                        .product-card__image
+                            img(src="images/RTX5090D.png", alt="RTX 5090 D")
+
+            .main__content__secondary
+                h3.product-card__title RTX 6000
+                .product-card__container
+                    .product-card__content
+                        .product-card__text NVIDIA начала продажи GeForce RTX 5090 D 30 января 2025 по рекомендованной цене 2,299$. Это топовая десктопная видеокарта на архитектуре Blackwell 2.0 и техпроцессе 5 нм, в первую очередь рассчитанная на геймеров. На ней установлено 32 Гб памяти GDDR7 на частоте 1.75 ГГц, и вкупе с 512-битным интерфейсом это создает пропускную способность 1.79 Тб/s. Параметры, отвечающие за совместимость с остальными компонентами компьютера.
+                    .product-card__content
+                        .product-card__image
+                            img(src="images/RTX4500.png", alt="RTX 6000")
+                    .product-card__content
+                        .product-card__text NVIDIA начала продажи GeForce RTX 5090 D 30 января 2025 по рекомендованной цене 2,299$. Это топовая десктопная видеокарта на архитектуре Blackwell 2.0 и техпроцессе 5 нм, в первую очередь рассчитанная на геймеров. На ней установлено 32 Гб памяти GDDR7 на частоте 1.75 ГГц, и вкупе с 512-битным интерфейсом это создает пропускную способность 1.79 Тб/s. Параметры, отвечающие за совместимость с остальными компонентами компьютера.
+                        a.product-card__button(href="RTX6000.html") Подробнее
+
+            .main__content__product-list
+                .card
+                    .card__contents
+                        h3.card__title Radeon W 7900
+                        p.card__text С точки зрения совместимости это двухслотовая карта, подключаемая по интерфейсу PCIe 5.0 x16. Длина референсной версии – 304 мм. Для подключения требуется дополнительный 1x 16-pin кабель питания, а потребляемая мощность – 575 Вт.
+                        a.card__button(href="RX7900.html") Подробнее
+                    .card__contents
+                        img.card__img(src="images/RadeonW7900.png", alt="Radeon W 7900")
+                .card
+                    .card__contents
+                        h3.card__title Radeon W 7900
+                        p.card__text С точки зрения совместимости это двухслотовая карта, подключаемая по интерфейсу PCIe 5.0 x16. Длина референсной версии – 304 мм. Для подключения требуется дополнительный 1x 16-pin кабель питания, а потребляемая мощность – 575 Вт.
+                        a.card__button(href="RX7900.html") Подробнее
+                    .card__contents
+                        img.card__img(src="images/RadeonW7900.png", alt="Radeon W 7900")
+                .card
+                    .card__contents
+                        h3.card__title Radeon W 7900
+                        p.card__text С точки зрения совместимости это двухслотовая карта, подключаемая по интерфейсу PCIe 5.0 x16. Длина референсной версии – 304 мм. Для подключения требуется дополнительный 1x 16-pin кабель питания, а потребляемая мощность – 575 Вт.
+                        a.card__button(href="RX7900.html") Подробнее
+                    .card__contents
+                        img.card__img(src="images/RadeonW7900.png", alt="Radeon W 7900")
+                .card
+                    .card__contents
+                        h3.card__title Radeon W 7900
+                        p.card__text С точки зрения совместимости это двухслотовая карта, подключаемая по интерфейсу PCIe 5.0 x16. Длина референсной версии – 304 мм. Для подключения требуется дополнительный 1x 16-pin кабель питания, а потребляемая мощность – 575 Вт.
+                        a.card__button(href="RX7900.html") Подробнее
+                    .card__contents
+                        img.card__img(src="images/RadeonW7900.png", alt="Radeon W 7900")
+

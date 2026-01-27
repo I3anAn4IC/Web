@@ -1,0 +1,493 @@
+extends base.pug
+
+block menu
+    li.header__nav-item
+        a.header__nav-link(href="index.html") Видеокарты
+    li.header__nav-item
+        a.header__nav-link(href="RTX5090D.html") RTX5090D
+    li.header__nav-item
+        a.header__nav-link(href="RX7900.html") RX7900
+    li.header__nav-item
+        a.header__nav-link(href="RTX4090.html") RTX4090
+    li.header__nav-item
+        a.header__nav-link(href="RTX4500.html") RTX4500
+    li.header__nav-item
+        a.header__nav-link(href="RTX6000.html") RTX6000
+    li.header__nav-item
+        a.header__nav-link.header__nav-link--active(href="table.html") Таблица
+
+block main
+    .table-page
+        h1.table-page__title Список видеокарт
+
+        .table-page__settings
+            fieldset.chart-settings
+                legend.chart-settings__title График
+                h3.chart-settings__label Значение по оси OX
+                ul.chart-settings__options
+                    li
+                        input(type="radio", name="X", value="type", id="xType")
+                        label(for="xType") Тип
+                    li
+                        input(type="radio", name="X", value="TDP", id="xTDP")
+                        label(for="xTDP") TDP
+                    li
+                        input(type="radio", name="X", value="date", id="xDate")
+                        label(for="xDate") Год выпуска
+
+                h3.chart-settings__label Значение по оси OY
+                ul.chart-settings__options
+                    li
+                        input(type="radio", name="Y", value="type", id="yType")
+                        label(for="yType") Тип
+                    li
+                        input(type="radio", name="Y", value="TDP", id="yTDP")
+                        label(for="yTDP") TDP
+                    li
+                        input(type="radio", name="Y", value="date", id="yDate")
+                        label(for="yDate") Год выпуска
+
+                input.chart-settings__submit(type="submit", value="Построить")
+
+        .table-page__filters
+            fieldset.filter-settings
+                legend.filter-settings__title Фильтры для поиска
+
+                label.filter-settings__label
+                    span.filter-settings__label-text Тип видеокарты:
+                    select#typeFilter
+                        option(value="all") Любой тип
+                        option(value="desktop") Десктопная
+                        option(value="server") Для рабочих станций
+                        option(value="laptop") Для ноутбуков
+
+                label.filter-settings__label
+                    span.filter-settings__label-text Производительность:
+                    select#benchMarkFilter
+                        option(value="all") Все производительности
+                        option(value="small") Маленькая
+                        option(value="medium") Средняя
+                        option(value="big") Большая
+
+                label.filter-settings__label
+                    span.filter-settings__label-text Год выпуска:
+                    input(type="number", name="yearFilter", min="2000", max="2025")
+
+                label.filter-settings__label
+                    span.filter-settings__label-text TDP:
+                    input(type="number", name="tdpFilter", min="2", max="600")
+
+                input.filter-settings__submit(type="button", value="Отфильтровать")
+
+        .table-page__table-container
+            table.product-table
+                thead
+                    tr
+                        th.product-table__header №
+                        th.product-table__header Название видеокарты
+                        th.product-table__header Тип видеокарты
+                        th.product-table__header Производительность
+                        th.product-table__header Архитектура
+                        th.product-table__header Год выпуска
+                        th.product-table__header TDP W
+                tbody
+                    tr.product-table__row
+                        td.product-table__cell 1
+                        td.product-table__cell GeForce RTX 5090 D
+                        td.product-table__cell Desktop
+                        td.product-table__cell Большая
+                        td.product-table__cell Blackwell 2.0
+                        td.product-table__cell 2025
+                        td.product-table__cell 575
+                    tr.product-table__row
+                        td.product-table__cell 2
+                        td.product-table__cell RTX PRO 6000 Blackwell Server
+                        td.product-table__cell Server
+                        td.product-table__cell Большая
+                        td.product-table__cell Blackwell 2.0
+                        td.product-table__cell 2025
+                        td.product-table__cell 600
+                    tr.product-table__row
+                        td.product-table__cell 3
+                        td.product-table__cell GeForce RTX 5090
+                        td.product-table__cell Desktop
+                        td.product-table__cell Большая
+                        td.product-table__cell Blackwell 2.0
+                        td.product-table__cell 2025
+                        td.product-table__cell 575
+                    tr.product-table__row
+                        td.product-table__cell 4
+                        td.product-table__cell GeForce RTX 4090
+                        td.product-table__cell Desktop
+                        td.product-table__cell Большая
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2022
+                        td.product-table__cell 450
+                    tr.product-table__row
+                        td.product-table__cell 5
+                        td.product-table__cell GeForce RTX 5080
+                        td.product-table__cell Desktop
+                        td.product-table__cell Большая
+                        td.product-table__cell Blackwell 2.0
+                        td.product-table__cell 2025
+                        td.product-table__cell 360
+                    tr.product-table__row
+                        td.product-table__cell 6
+                        td.product-table__cell RTX PRO 4500 Blackwell
+                        td.product-table__cell Server
+                        td.product-table__cell Большая
+                        td.product-table__cell Blackwell 2.0
+                        td.product-table__cell 2025
+                        td.product-table__cell 200
+                    tr.product-table__row
+                        td.product-table__cell 7
+                        td.product-table__cell GeForce RTX 4080
+                        td.product-table__cell Desktop
+                        td.product-table__cell Большая
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2022
+                        td.product-table__cell 320
+                    tr.product-table__row
+                        td.product-table__cell 8
+                        td.product-table__cell GeForce RTX 4080 SUPER
+                        td.product-table__cell Desktop
+                        td.product-table__cell Большая
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2024
+                        td.product-table__cell 320
+                    tr.product-table__row
+                        td.product-table__cell 9
+                        td.product-table__cell GeForce RTX 5070 Ti
+                        td.product-table__cell Desktop
+                        td.product-table__cell Средняя
+                        td.product-table__cell Blackwell 2.0
+                        td.product-table__cell 2025
+                        td.product-table__cell 300
+                    tr.product-table__row
+                        td.product-table__cell 10
+                        td.product-table__cell GeForce RTX 4070 Ti SUPER
+                        td.product-table__cell Desktop
+                        td.product-table__cell Средняя
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2024
+                        td.product-table__cell 285
+                    tr.product-table__row
+                        td.product-table__cell 11
+                        td.product-table__cell GeForce RTX 4070 Ti
+                        td.product-table__cell Desktop
+                        td.product-table__cell Средняя
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2023
+                        td.product-table__cell 285
+                    tr.product-table__row
+                        td.product-table__cell 12
+                        td.product-table__cell RTX PRO 4000 Blackwell
+                        td.product-table__cell Server
+                        td.product-table__cell Средняя
+                        td.product-table__cell Blackwell 2.0
+                        td.product-table__cell 2025
+                        td.product-table__cell 140
+                    tr.product-table__row
+                        td.product-table__cell 13
+                        td.product-table__cell Radeon RX 7900 XTX
+                        td.product-table__cell Desktop
+                        td.product-table__cell Большая
+                        td.product-table__cell RDNA 3.0
+                        td.product-table__cell 2022
+                        td.product-table__cell 355
+                    tr.product-table__row
+                        td.product-table__cell 14
+                        td.product-table__cell RTX PRO 5000 Blackwell
+                        td.product-table__cell Server
+                        td.product-table__cell Большая
+                        td.product-table__cell Blackwell 2.0
+                        td.product-table__cell 2025
+                        td.product-table__cell 300
+                    tr.product-table__row
+                        td.product-table__cell 15
+                        td.product-table__cell GeForce RTX 4090 D
+                        td.product-table__cell Desktop
+                        td.product-table__cell Большая
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2023
+                        td.product-table__cell 425
+                    tr.product-table__row
+                        td.product-table__cell 16
+                        td.product-table__cell RTX PRO 4000 Blackwell SFF
+                        td.product-table__cell Server
+                        td.product-table__cell Малая
+                        td.product-table__cell Blackwell 2.0
+                        td.product-table__cell 2025
+                        td.product-table__cell 70
+                    tr.product-table__row
+                        td.product-table__cell 17
+                        td.product-table__cell GeForce RTX 4070 SUPER
+                        td.product-table__cell Desktop
+                        td.product-table__cell Средняя
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2024
+                        td.product-table__cell 220
+                    tr.product-table__row
+                        td.product-table__cell 18
+                        td.product-table__cell RTX 5000 Ada Generation
+                        td.product-table__cell Server
+                        td.product-table__cell Средняя
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2023
+                        td.product-table__cell 250
+                    tr.product-table__row
+                        td.product-table__cell 19
+                        td.product-table__cell GeForce RTX 3090 Ti
+                        td.product-table__cell Desktop
+                        td.product-table__cell Большая
+                        td.product-table__cell Ampere
+                        td.product-table__cell 2022
+                        td.product-table__cell 450
+                    tr.product-table__row
+                        td.product-table__cell 20
+                        td.product-table__cell GeForce RTX 5090 Mobile
+                        td.product-table__cell Mobile
+                        td.product-table__cell Средняя
+                        td.product-table__cell Blackwell 2.0
+                        td.product-table__cell 2025
+                        td.product-table__cell 95
+                    tr.product-table__row
+                        td.product-table__cell 21
+                        td.product-table__cell Radeon RX 7900 XT
+                        td.product-table__cell Desktop
+                        td.product-table__cell Большая
+                        td.product-table__cell RDNA 3.0
+                        td.product-table__cell 2022
+                        td.product-table__cell 300
+                    tr.product-table__row
+                        td.product-table__cell 22
+                        td.product-table__cell GeForce RTX 5070
+                        td.product-table__cell Desktop
+                        td.product-table__cell Средняя
+                        td.product-table__cell Blackwell 2.0
+                        td.product-table__cell 2025
+                        td.product-table__cell 250
+                    tr.product-table__row
+                        td.product-table__cell 23
+                        td.product-table__cell Radeon AI PRO R9700
+                        td.product-table__cell Server
+                        td.product-table__cell Большая
+                        td.product-table__cell RDNA 4.0
+                        td.product-table__cell 2025
+                        td.product-table__cell 300
+                    tr.product-table__row
+                        td.product-table__cell 24
+                        td.product-table__cell RTX 6000 Ada Generation
+                        td.product-table__cell Server
+                        td.product-table__cell Большая
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2022
+                        td.product-table__cell 300
+                    tr.product-table__row
+                        td.product-table__cell 25
+                        td.product-table__cell Radeon PRO W7900
+                        td.product-table__cell Server
+                        td.product-table__cell Большая
+                        td.product-table__cell RDNA 3.0
+                        td.product-table__cell 2023
+                        td.product-table__cell 295
+                    tr.product-table__row
+                        td.product-table__cell 26
+                        td.product-table__cell GeForce RTX 5090 D V2
+                        td.product-table__cell Desktop
+                        td.product-table__cell Большая
+                        td.product-table__cell Blackwell 2.0
+                        td.product-table__cell 2025
+                        td.product-table__cell 575
+                    tr.product-table__row
+                        td.product-table__cell 27
+                        td.product-table__cell Radeon RX 6950 XT
+                        td.product-table__cell Desktop
+                        td.product-table__cell Большая
+                        td.product-table__cell RDNA 2.0
+                        td.product-table__cell 2022
+                        td.product-table__cell 335
+                    tr.product-table__row
+                        td.product-table__cell 28
+                        td.product-table__cell RTX 4500 Ada Generation
+                        td.product-table__cell Server
+                        td.product-table__cell Средняя
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2023
+                        td.product-table__cell 210
+                    tr.product-table__row
+                        td.product-table__cell 29
+                        td.product-table__cell Radeon RX 7900 GRE
+                        td.product-table__cell Desktop
+                        td.product-table__cell Большая
+                        td.product-table__cell RDNA 3.0
+                        td.product-table__cell 2023
+                        td.product-table__cell 260
+                    tr.product-table__row
+                        td.product-table__cell 30
+                        td.product-table__cell Radeon PRO W7800
+                        td.product-table__cell Server
+                        td.product-table__cell Средняя
+                        td.product-table__cell RDNA 3.0
+                        td.product-table__cell 2023
+                        td.product-table__cell 260
+                    tr.product-table__row
+                        td.product-table__cell 31
+                        td.product-table__cell GeForce RTX 4070
+                        td.product-table__cell Desktop
+                        td.product-table__cell Средняя
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2023
+                        td.product-table__cell 200
+                    tr.product-table__row
+                        td.product-table__cell 32
+                        td.product-table__cell RTX PRO 3000 Blackwell
+                        td.product-table__cell Server
+                        td.product-table__cell Малая
+                        td.product-table__cell Blackwell 2.0
+                        td.product-table__cell 2025
+                        td.product-table__cell 65
+                    tr.product-table__row
+                        td.product-table__cell 33
+                        td.product-table__cell Radeon RX 7800 XT
+                        td.product-table__cell Desktop
+                        td.product-table__cell Средняя
+                        td.product-table__cell RDNA 3.0
+                        td.product-table__cell 2023
+                        td.product-table__cell 260
+                    tr.product-table__row
+                        td.product-table__cell 34
+                        td.product-table__cell GeForce RTX 5060 Ti
+                        td.product-table__cell Desktop
+                        td.product-table__cell Средняя
+                        td.product-table__cell Blackwell 2.0
+                        td.product-table__cell 2025
+                        td.product-table__cell 180
+                    tr.product-table__row
+                        td.product-table__cell 35
+                        td.product-table__cell RTX 3000 Ada Generation
+                        td.product-table__cell Server
+                        td.product-table__cell Малая
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2023
+                        td.product-table__cell 150
+                    tr.product-table__row
+                        td.product-table__cell 36
+                        td.product-table__cell GeForce RTX 4060 Ti
+                        td.product-table__cell Desktop
+                        td.product-table__cell Малая
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2023
+                        td.product-table__cell 160
+                    tr.product-table__row
+                        td.product-table__cell 37
+                        td.product-table__cell Radeon RX 7700 XT
+                        td.product-table__cell Desktop
+                        td.product-table__cell Средняя
+                        td.product-table__cell RDNA 3.0
+                        td.product-table__cell 2023
+                        td.product-table__cell 240
+                    tr.product-table__row
+                        td.product-table__cell 38
+                        td.product-table__cell GeForce RTX 5060
+                        td.product-table__cell Desktop
+                        td.product-table__cell Малая
+                        td.product-table__cell Blackwell 2.0
+                        td.product-table__cell 2025
+                        td.product-table__cell 150
+                    tr.product-table__row
+                        td.product-table__cell 39
+                        td.product-table__cell RTX A2000 Ada Generation
+                        td.product-table__cell Server
+                        td.product-table__cell Малая
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2022
+                        td.product-table__cell 70
+                    tr.product-table__row
+                        td.product-table__cell 40
+                        td.product-table__cell GeForce RTX 4060
+                        td.product-table__cell Desktop
+                        td.product-table__cell Малая
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2023
+                        td.product-table__cell 115
+                    tr.product-table__row
+                        td.product-table__cell 41
+                        td.product-table__cell Radeon RX 7600
+                        td.product-table__cell Desktop
+                        td.product-table__cell Малая
+                        td.product-table__cell RDNA 3.0
+                        td.product-table__cell 2023
+                        td.product-table__cell 165
+                    tr.product-table__row
+                        td.product-table__cell 42
+                        td.product-table__cell GeForce RTX 4050
+                        td.product-table__cell Desktop
+                        td.product-table__cell Малая
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2023
+                        td.product-table__cell 90
+                    tr.product-table__row
+                        td.product-table__cell 43
+                        td.product-table__cell RTX A1000 Ada Generation
+                        td.product-table__cell Server
+                        td.product-table__cell Малая
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2023
+                        td.product-table__cell 50
+                    tr.product-table__row
+                        td.product-table__cell 44
+                        td.product-table__cell GeForce RTX 3050
+                        td.product-table__cell Desktop
+                        td.product-table__cell Малая
+                        td.product-table__cell Ampere
+                        td.product-table__cell 2022
+                        td.product-table__cell 130
+                    tr.product-table__row
+                        td.product-table__cell 45
+                        td.product-table__cell Radeon RX 7600M XT
+                        td.product-table__cell Mobile
+                        td.product-table__cell Малая
+                        td.product-table__cell RDNA 3.0
+                        td.product-table__cell 2023
+                        td.product-table__cell 100
+                    tr.product-table__row
+                        td.product-table__cell 46
+                        td.product-table__cell GeForce RTX 4050 Mobile
+                        td.product-table__cell Mobile
+                        td.product-table__cell Малая
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2023
+                        td.product-table__cell 45
+                    tr.product-table__row
+                        td.product-table__cell 47
+                        td.product-table__cell Radeon RX 7600M
+                        td.product-table__cell Mobile
+                        td.product-table__cell Малая
+                        td.product-table__cell RDNA 3.0
+                        td.product-table__cell 2023
+                        td.product-table__cell 80
+                    tr.product-table__row
+                        td.product-table__cell 48
+                        td.product-table__cell GeForce RTX 4040 Mobile
+                        td.product-table__cell Mobile
+                        td.product-table__cell Малая
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2023
+                        td.product-table__cell 35
+                    tr.product-table__row
+                        td.product-table__cell 49
+                        td.product-table__cell Radeon RX 7500M
+                        td.product-table__cell Mobile
+                        td.product-table__cell Малая
+                        td.product-table__cell RDNA 3.0
+                        td.product-table__cell 2023
+                        td.product-table__cell 60
+                    tr.product-table__row
+                        td.product-table__cell 50
+                        td.product-table__cell GeForce RTX 4030 Mobile
+                        td.product-table__cell Mobile
+                        td.product-table__cell Малая
+                        td.product-table__cell Ada Lovelace
+                        td.product-table__cell 2023
+                        td.product-table__cell 25
