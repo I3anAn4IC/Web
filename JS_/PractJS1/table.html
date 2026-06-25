@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+	<meta charset="UTF-8">
+	<title> Список видеокарт </title>
+</head>
+
+<body>
+<ul type="none">
+	<li> <a href="index.html"> Видеокарты </a> </li>
+	<li> <a href="table.html"> Список видеокарт </a> </li>
+</ul>
+
+<div class="filter-section">
+	<h3> Фильтр </h3>
+
+	<label> Тип видеокарты:
+		<input type="text" id="filterType" placeholder="Desktop / Server / Mobile">
+	</label> <br>
+
+	<label> Производительность:
+		<input type="text" id="filterPerformance" placeholder="Маленькая / Средняя / Большая">
+	</label> <br>
+
+	<label> Архитектура:
+		<input type="text" id="filterArchitecture">
+	</label> <br>
+
+	<label> Год выпуска:
+		<input type="number" id="filterYear" min="2000" max="2026">
+	</label> <br>
+
+	<label> TDP:
+		<input type="number" id="filterTDP" min="2" max="600">
+	</label> <br>
+</div>
+
+<div class="sort-section">
+	<h3> Сортировка </h3>
+
+	<label> Сортировка 1:
+		<select id="sort1Field">
+			<option value="none"> Нет </option>
+			<option value="number"> № </option>
+			<option value="name"> Название </option>
+			<option value="type"> Тип </option>
+			<option value="performance"> Производительность </option>
+			<option value="architecture"> Архитектура </option>
+			<option value="year"> Год </option>
+			<option value="TDP"> TDP </option>
+		</select>
+		<select id="sort1Order">
+			<option value="asc"> По возрастанию </option>
+			<option value="desc"> По убыванию </option>
+		</select>
+	</label> <br>
+
+	<label> Сортировка 2:
+		<select id="sort2Field">
+			<option value="none"> Нет </option>
+			<option value="number"> № </option>
+			<option value="name"> Название </option>
+			<option value="type"> Тип </option>
+			<option value="performance"> Производительность </option>
+			<option value="architecture"> Архитектура </option>
+			<option value="year"> Год </option>
+			<option value="TDP"> TDP </option>
+		</select>
+		<select id="sort2Order">
+			<option value="asc"> По возрастанию </option>
+			<option value="desc"> По убыванию </option>
+		</select>
+	</label> <br>
+
+	<label> Сортировка 3:
+		<select id="sort3Field">
+			<option value="none"> Нет </option>
+			<option value="number"> № </option>
+			<option value="name"> Название </option>
+			<option value="type"> Тип </option>
+			<option value="performance"> Производительность </option>
+			<option value="architecture"> Архитектура </option>
+			<option value="year"> Год </option>
+			<option value="TDP"> TDP </option>
+		</select>
+		<select id="sort3Order">
+			<option value="asc"> По возрастанию </option>
+			<option value="desc"> По убыванию </option>
+		</select>
+	</label> <br>
+</div>
+
+<table border="1">
+	<thead>
+	<tr>
+		<th> № </th>
+		<th> Название видеокарты </th>
+		<th> Тип видеокарты </th>
+		<th> Производительность </th>
+		<th> Архитектура </th>
+		<th> Год выпуска </th>
+		<th> TDP W </th>
+	</tr>
+	</thead>
+	<tbody id="tableBody"></tbody>
+</table>
+
+<script src="JavaScript/data.js"></script>
+<script src="JavaScript/main.js"></script>
+</body>
+<footer>
+	<br>
+	Петров Даниил Игоревич
+	<br>
+	Б9123-02.03.03тп
+</footer>
+</html>
