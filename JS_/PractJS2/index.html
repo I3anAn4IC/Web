@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Анимация D3</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #fff;
+      color: #000;
+    }
+
+    h2 { margin-bottom: 16px; font-size: 16px; }
+
+    .wrapper {
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    svg { border: 1px solid #999; background: #fff; }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 230px;
+    }
+
+    .controls h3 { margin: 0 0 4px 0; font-size: 15px; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 14px;
+    }
+
+    .field span { font-size: 13px; color: #444; }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button {
+      padding: 7px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid #888;
+      background: #f0f0f0;
+      border-radius: 4px;
+    }
+
+    button:hover { background: #ddd; }
+
+    #status { font-size: 13px; color: #555; }
+  </style>
+</head>
+<body>
+
+<h2>JavaScript, рисование, трансформация, анимация</h2>
+
+<div class="wrapper">
+  <svg id="main" width="500" height="500"></svg>
+
+  <div class="controls">
+    <h3>Настройки анимации</h3>
+
+    <div class="field">
+      <label for="rng-duration">Время анимации (скорость):</label>
+      <input type="range" id="rng-duration" min="2" max="20" value="8" step="1">
+      <span><span id="val-duration">8</span> с на один оборот</span>
+    </div>
+
+    <div class="field">
+      <label for="rng-scale">Масштаб фигуры:</label>
+      <input type="range" id="rng-scale" min="0.3" max="3" value="1" step="0.1">
+      <span><span id="val-scale">1.0</span>×</span>
+    </div>
+
+    <div class="field">
+      <label for="rng-rot">Скорость вращения:</label>
+      <input type="range" id="rng-rot" min="0" max="720" value="180" step="10">
+      <span><span id="val-rot">180</span> °/с</span>
+    </div>
+
+    <div class="check-row">
+      <input type="checkbox" id="chk-pulse" checked>
+      <label for="chk-pulse">Пульсация (увеличение/уменьшение)</label>
+    </div>
+
+    <div class="check-row">
+      <input type="checkbox" id="chk-rot" checked>
+      <label for="chk-rot">Вращение</label>
+    </div>
+
+    <div class="btn-row">
+      <button id="btn-start">Запуск</button>
+      <button id="btn-stop">Пауза</button>
+      <button id="btn-clear">Очистить</button>
+    </div>
+
+    <div id="status">Статус: ожидание</div>
+  </div>
+</div>
+
+<script>
+  const W = 500, H = 500;
+  const svg = d3.select('#main');
+
+  const S = 7;
+  const CX = 230, CY = 250;
+
+  function heartPt(t) {
+    const x = CX - S * (13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t));
+    const y = CY - S * 16 * Math.pow(Math.sin(t), 3);
+    return [x, y];
+  }
+
+  const N = 400;
+  const trajPts = [];
+  for (let i = 0; i <= N; i++) {
+    const t = Math.PI - (i / N) * 2 * Math.PI;
+    trajPts.push(heartPt(t));
+  }
+
+  const lineGen = d3.line().x(d => d[0]).y(d => d[1]).curve(d3.curveCatmullRomClosed);
+
+  const gTraj = svg.append('g');
+
+  gTraj.append('path')
+    .datum(trajPts)
+    .attr('d', lineGen)
+    .attr('fill', 'none')
+    .attr('stroke', 'blue')
+    .attr('stroke-width', 2);
+
+  const [sx, sy] = heartPt(Math.PI);
+  gTraj.append('circle')
+    .attr('cx', sx).attr('cy', sy)
+    .attr('r', 7)
+    .attr('fill', 'darkred');
+
+  const [ax, ay] = heartPt(Math.PI - 0.4);
+  const arrowAngle = Math.atan2(ay - sy, ax - sx) * 180 / Math.PI;
+
+  const gFig = svg.append('g').style('display', 'none');
+
+  gFig.append('rect')
+    .attr('x', -8).attr('y', -18).attr('width', 16).attr('height', 28)
+    .attr('rx', 3).attr('fill', '#5b21b6');
+
+  gFig.append('polygon')
+    .attr('points', '0,-30 -8,-18 8,-18')
+    .attr('fill', '#8b5cf6');
+
+  gFig.append('polygon')
+    .attr('points', '-8,4 -18,18 -8,10')
+    .attr('fill', '#3730a3');
+
+  gFig.append('polygon')
+    .attr('points', '8,4 18,18 8,10')
+    .attr('fill', '#3730a3');
+
+  gFig.append('circle')
+    .attr('cx', 0).attr('cy', -6).attr('r', 5)
+    .attr('fill', '#bae6fd').attr('stroke', '#0ea5e9').attr('stroke-width', 1);
+
+  gFig.append('ellipse')
+    .attr('cx', 0).attr('cy', 16).attr('rx', 5).attr('ry', 8)
+    .attr('fill', '#f97316');
+
+  gFig.append('line')
+    .attr('x1', 0).attr('y1', -18).attr('x2', 0).attr('y2', 8)
+    .attr('stroke', '#c4b5fd').attr('stroke-width', 1.5).attr('opacity', 0.5);
+
+  let rafId = null, running = false;
+  let startTime = null, elapsed = 0;
+
+  function getParams() {
+    return {
+      durMs:   +document.getElementById('rng-duration').value * 1000,
+      sc:      +document.getElementById('rng-scale').value,
+      rotRate: +document.getElementById('rng-rot').value,
+      pulse:    document.getElementById('chk-pulse').checked,
+      doRot:    document.getElementById('chk-rot').checked,
+    };
+  }
+
+  function frame(ts) {
+    const { durMs, sc, rotRate, pulse, doRot } = getParams();
+    const total = elapsed + (ts - startTime);
+
+    const t = Math.PI - ((total % durMs) / durMs) * 2 * Math.PI;
+    const [x, y] = heartPt(t);
+
+    let scale = sc;
+    if (pulse) scale *= 1 + 0.2 * Math.sin((total / durMs) * 4 * Math.PI);
+
+    const rot = doRot ? (total / 1000) * rotRate : 0;
+
+    gFig.attr('transform', `translate(${x},${y}) rotate(${rot}) scale(${scale})`);
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function startAnim() {
+    if (running) return;
+    running = true;
+    gFig.style('display', null);
+    document.getElementById('status').textContent = 'Статус: анимация';
+    startTime = performance.now();
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function pauseAnim() {
+    if (!running) return;
+    running = false;
+    elapsed += performance.now() - startTime;
+    cancelAnimationFrame(rafId);
+    document.getElementById('status').textContent = 'Статус: пауза';
+  }
+
+  function clearAnim() {
+    pauseAnim();
+    elapsed = 0;
+    gFig.style('display', 'none');
+    document.getElementById('status').textContent = 'Статус: очищено';
+  }
+
+  document.getElementById('btn-start').addEventListener('click', startAnim);
+  document.getElementById('btn-stop').addEventListener('click', pauseAnim);
+  document.getElementById('btn-clear').addEventListener('click', clearAnim);
+
+  function bindSlider(id, valId, fmt) {
+    const el  = document.getElementById(id);
+    const out = document.getElementById(valId);
+    el.addEventListener('input', () => { out.textContent = fmt(+el.value); });
+  }
+  bindSlider('rng-duration', 'val-duration', v => v);
+  bindSlider('rng-scale',    'val-scale',    v => v.toFixed(1));
+  bindSlider('rng-rot',      'val-rot',      v => v);
+</script>
+</body>
+</html>
