@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Калькулятор прямоугольного треугольника</title>
+  <style>
+    body {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 0 16px;
+      color: black;
+    }
+
+    h1 {
+      font-size: 1.2rem;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    fieldset {
+      border: 1px solid lightgray;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    legend {
+      font-weight: bold;
+      font-size: 0.9rem;
+      padding: 0 6px;
+    }
+
+    label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 20px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 6px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border-radius: 4px;
+      border: 1px solid gray;
+      background: #f5f5f5;
+    }
+
+    button:hover { background: whitesmoke; }
+
+    #picture-area {
+      text-align: center;
+      margin: 8px 0 4px;
+    }
+
+    #picture-area svg {
+      max-width: 280px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+      color: gray;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 7px 10px;
+      font-size: 0.9rem;
+      border: 1px solid lightgray;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    .field input.error { border-color: red; }
+
+    .err-msg {
+      font-size: 0.78rem;
+      color: red;
+      margin-top: 3px;
+      min-height: 16px;
+      display: block;
+    }
+
+    select[multiple] {
+      width: 100%;
+      font-size: 0.9rem;
+      border: 1px solid lightgray;
+      border-radius: 4px;
+      padding: 4px;
+    }
+
+    select[multiple].error { border-color: red; }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-row button {
+      flex: 1;
+      margin-top: 0;
+      padding: 8px;
+    }
+
+    #btn-calc { background: blue; color: white; border-color: blue; }
+    #btn-calc:hover { background: darkblue; }
+    #btn-clear { color: red; border-color: red; background: white; }
+    #btn-clear:hover { background: whitesmoke; }
+
+    #results { display: none; }
+
+    .result-item {
+      padding: 8px 12px;
+      background: whitesmoke;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .result-item span {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Калькулятор прямоугольного треугольника</h1>
+
+  <fieldset>
+    <legend>Тип входных данных</legend>
+    <label><input type="radio" name="mode" value="leg-hyp" checked> Катет и гипотенуза</label>
+    <label><input type="radio" name="mode" value="leg-angle"> Катет и противолежащий угол</label>
+    <br>
+    <button id="btn-show">Показать</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Геометрическая фигура</legend>
+    <div id="picture-area">
+
+      <svg id="svg-leg-hyp" viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="30,170 250,170 30,30" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2"/>
+        <polyline points="30,155 45,155 45,170" fill="none" stroke="#2b6cb0" stroke-width="1.5"/>
+        <text x="140" y="190" text-anchor="middle" font-family="Arial" font-size="14" fill="#2b6cb0" font-weight="bold">a</text>
+        <text x="14" y="105" text-anchor="middle" font-family="Arial" font-size="13" fill="#888">b=?</text>
+        <text x="162" y="92" text-anchor="middle" font-family="Arial" font-size="14" fill="#c53030" font-weight="bold">c</text>
+        <text x="6" y="178" font-family="Arial" font-size="11" fill="#555">C=90°</text>
+        <text x="240" y="163" font-family="Arial" font-size="11" fill="#555">A</text>
+        <text x="33" y="44" font-family="Arial" font-size="11" fill="#555">B</text>
+      </svg>
+
+      <svg id="svg-leg-angle" viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <polygon points="30,170 250,170 30,30" fill="#f0fff4" stroke="#276749" stroke-width="2"/>
+        <polyline points="30,155 45,155 45,170" fill="none" stroke="#276749" stroke-width="1.5"/>
+        <text x="140" y="190" text-anchor="middle" font-family="Arial" font-size="14" fill="#276749" font-weight="bold">a</text>
+        <text x="14" y="105" text-anchor="middle" font-family="Arial" font-size="13" fill="#888">b=?</text>
+        <text x="162" y="92" text-anchor="middle" font-family="Arial" font-size="13" fill="#888">c=?</text>
+        <path d="M 228,170 A 22,22 0 0,0 215,152" fill="none" stroke="#c53030" stroke-width="1.8"/>
+        <text x="222" y="155" font-family="Arial" font-size="13" fill="#c53030" font-weight="bold">α</text>
+        <text x="6" y="178" font-family="Arial" font-size="11" fill="#555">C=90°</text>
+        <text x="238" y="167" font-family="Arial" font-size="11" fill="#555">A</text>
+        <text x="33" y="44" font-family="Arial" font-size="11" fill="#555">B</text>
+      </svg>
+
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Входные данные</legend>
+    <div class="field">
+      <label id="label1">Катет a</label>
+      <input type="number" id="input1" placeholder="Введите значение" step="any">
+      <span class="err-msg" id="err1"></span>
+    </div>
+    <div class="field">
+      <label id="label2">Гипотенуза c</label>
+      <input type="number" id="input2" placeholder="Введите значение" step="any">
+      <span class="err-msg" id="err2"></span>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Вычисляемые характеристики</legend>
+    <select multiple id="char-select" size="4">
+      <option value="height" selected>Неизвестная высота</option>
+      <option value="radius" selected>Радиус описанной окружности</option>
+      <option value="bisectors" selected>Биссектрисы</option>
+      <option value="perimeter" selected>Периметр</option>
+    </select>
+    <span class="err-msg" id="err-select"></span>
+  </fieldset>
+
+  <div class="btn-row">
+    <button id="btn-calc">Вычислить</button>
+    <button id="btn-clear">Очистить</button>
+  </div>
+
+  <fieldset id="results">
+    <legend>Результаты</legend>
+    <div id="result-grid"></div>
+  </fieldset>
+
+  <script>
+    const btnShow    = document.getElementById('btn-show');
+    const btnCalc    = document.getElementById('btn-calc');
+    const btnClear   = document.getElementById('btn-clear');
+    const svgLegHyp  = document.getElementById('svg-leg-hyp');
+    const svgLegAngle= document.getElementById('svg-leg-angle');
+    const label1     = document.getElementById('label1');
+    const label2     = document.getElementById('label2');
+    const input1     = document.getElementById('input1');
+    const input2     = document.getElementById('input2');
+    const err1       = document.getElementById('err1');
+    const err2       = document.getElementById('err2');
+    const charSelect = document.getElementById('char-select');
+    const errSelect  = document.getElementById('err-select');
+    const results    = document.getElementById('results');
+    const resultGrid = document.getElementById('result-grid');
+
+    let mode = 'leg-hyp';
+
+    function applyMode(newMode) {
+      mode = newMode;
+      clearAll();
+      if (mode === 'leg-hyp') {
+        label1.textContent = 'Катет a';
+        label2.textContent = 'Гипотенуза c';
+        input2.placeholder = 'Введите значение';
+        svgLegHyp.style.display   = 'block';
+        svgLegAngle.style.display = 'none';
+      } else {
+        label1.textContent = 'Катет a';
+        label2.textContent = 'Угол α (градусы, 0 < α < 90)';
+        input2.placeholder = 'Например: 30';
+        svgLegHyp.style.display   = 'none';
+        svgLegAngle.style.display = 'block';
+      }
+    }
+
+    btnShow.addEventListener('click', function () {
+      const checked = document.querySelector('input[name="mode"]:checked');
+      applyMode(checked.value);
+    });
+
+    applyMode('leg-hyp');
+
+    function clearAll() {
+      input1.value = '';
+      input2.value = '';
+      input1.classList.remove('error');
+      input2.classList.remove('error');
+      err1.textContent = '';
+      err2.textContent = '';
+      charSelect.classList.remove('error');
+      errSelect.textContent = '';
+      results.style.display = 'none';
+      resultGrid.innerHTML = '';
+    }
+
+    btnClear.addEventListener('click', clearAll);
+
+    input1.addEventListener('input', function () { input1.classList.remove('error'); err1.textContent = ''; });
+    input2.addEventListener('input', function () { input2.classList.remove('error'); err2.textContent = ''; });
+    charSelect.addEventListener('change', function () { charSelect.classList.remove('error'); errSelect.textContent = ''; });
+
+    function validate() {
+      let valid = true;
+      const v1 = parseFloat(input1.value);
+      const v2 = parseFloat(input2.value);
+
+      if (input1.value.trim() === '' || isNaN(v1)) {
+        input1.classList.add('error'); err1.textContent = 'Введите число'; valid = false;
+      } else if (v1 <= 0) {
+        input1.classList.add('error'); err1.textContent = 'Значение должно быть больше 0'; valid = false;
+      }
+
+      if (input2.value.trim() === '' || isNaN(v2)) {
+        input2.classList.add('error'); err2.textContent = 'Введите число'; valid = false;
+      } else if (mode === 'leg-hyp') {
+        if (v2 <= 0) {
+          input2.classList.add('error'); err2.textContent = 'Значение должно быть больше 0'; valid = false;
+        } else if (!isNaN(v1) && v1 > 0 && v2 <= v1) {
+          input2.classList.add('error'); err2.textContent = 'Гипотенуза должна быть больше катета'; valid = false;
+        }
+      } else {
+        if (v2 <= 0 || v2 >= 90) {
+          input2.classList.add('error'); err2.textContent = 'Угол должен быть строго от 0° до 90°'; valid = false;
+        }
+      }
+
+      if (Array.from(charSelect.selectedOptions).length === 0) {
+        charSelect.classList.add('error'); errSelect.textContent = 'Выберите хотя бы одну характеристику'; valid = false;
+      }
+
+      return valid;
+    }
+
+    function fmt(n) { return +n.toFixed(5) + ''; }
+
+    function addRow(label, value) {
+      const div = document.createElement('div');
+      div.className = 'result-item';
+      div.innerHTML = label + ': <span>' + value + '</span>';
+      resultGrid.appendChild(div);
+    }
+
+    btnCalc.addEventListener('click', function () {
+      resultGrid.innerHTML = '';
+      results.style.display = 'none';
+      if (!validate()) return;
+
+      const v1 = parseFloat(input1.value);
+      const v2 = parseFloat(input2.value);
+      const chosen = Array.from(charSelect.selectedOptions).map(o => o.value);
+
+      let a, b, c;
+      if (mode === 'leg-hyp') {
+        a = v1; c = v2;
+        b = Math.sqrt(c * c - a * a);
+      } else {
+        a = v1;
+        const alpha = v2 * Math.PI / 180;
+        c = a / Math.sin(alpha);
+        b = a / Math.tan(alpha);
+      }
+
+      const A = Math.asin(a / c);
+      const B = Math.PI / 2 - A;
+
+      if (chosen.includes('height'))    addRow('Высота h', fmt((a * b) / c));
+      if (chosen.includes('radius'))    addRow('Радиус описанной окружности R', fmt(c / 2));
+      if (chosen.includes('bisectors')) {
+        addRow('Биссектриса из прямого угла C', fmt((a * b * Math.SQRT2) / (a + b)));
+        addRow('Биссектриса из угла A', fmt((2 * b * c * Math.cos(A / 2)) / (b + c)));
+        addRow('Биссектриса из угла B', fmt((2 * a * c * Math.cos(B / 2)) / (a + c)));
+      }
+      if (chosen.includes('perimeter')) addRow('Периметр P', fmt(a + b + c));
+
+      results.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
